@@ -51,6 +51,7 @@ MP4StsdAtom::MP4StsdAtom(MP4File &file)
     ExpectChildAtom("encv", Optional, Many);
     ExpectChildAtom("rtp ", Optional, Many);
     ExpectChildAtom("ipcm", Optional, Many);
+    ExpectChildAtom("fpcm", Optional, Many);
     ExpectChildAtom("lpcm", Optional, Many);
     ExpectChildAtom("alaw", Optional, Many);
     ExpectChildAtom("ulaw", Optional, Many);

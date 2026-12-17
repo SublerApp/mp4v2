@@ -937,6 +937,8 @@ MP4Atom::factory( MP4File &file, MP4Atom* parent, const char* type )
                 return new MP4TrefTypeAtom( file, type );
             if( ATOMID(type) == ATOMID("forc") )
                 return new MP4TrefTypeAtom( file, type );
+            if( ATOMID(type) == ATOMID("fpcm") )
+                return new MP4SoundAtom( file, type );
             if( ATOMID(type) == ATOMID("free") )
                 return new MP4FreeAtom(file);
             if( ATOMID(type) == ATOMID("ftyp") )
