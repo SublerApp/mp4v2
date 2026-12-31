@@ -1795,6 +1795,9 @@ bool MP4Track::InitRollProperties()
     MP4SbgpAtom* sbgp = NULL;
 
     MP4Atom* stbl = m_trakAtom.FindAtom( "trak.mdia.minf.stbl" );
+    if (stbl == NULL) {
+        return false;
+    }
 
     // There can be multiple sgpd and sbgp atoms,
     // so be careful to do not touch the unrelated ones
