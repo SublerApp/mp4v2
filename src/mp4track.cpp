@@ -936,6 +936,9 @@ uint32_t MP4Track::GetMaxBitrate()
     MP4Timestamp lastSampleTime = 0;
     uint32_t lastSampleSize = 0;
     MP4Timestamp *sttsCache = (MP4Timestamp *) malloc(sizeof(MP4Timestamp) * ((size_t)numSamples + 1));
+    if (sttsCache == NULL) {
+        return 0;   // the number of samples is wrong
+    }
 
     MP4SampleId thisSecStartSid = 1;
     for (MP4SampleId sid = 1; sid <= numSamples; sid++) {
