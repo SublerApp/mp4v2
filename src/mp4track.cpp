@@ -935,7 +935,10 @@ uint32_t MP4Track::GetMaxBitrate()
     MP4Timestamp thisSecStart = 0;
     MP4Timestamp lastSampleTime = 0;
     uint32_t lastSampleSize = 0;
-    MP4Timestamp *sttsCache = (MP4Timestamp *) malloc(sizeof(MP4Timestamp) * numSamples + 1);
+    MP4Timestamp *sttsCache = (MP4Timestamp *) malloc(sizeof(MP4Timestamp) * ((size_t)numSamples + 1));
+    if (sttsCache == NULL) {
+        return 0;   // the number of samples is wrong
+    }
 
     MP4SampleId thisSecStartSid = 1;
     for (MP4SampleId sid = 1; sid <= numSamples; sid++) {
@@ -1795,6 +1798,9 @@ bool MP4Track::InitRollProperties()
     MP4SbgpAtom* sbgp = NULL;
 
     MP4Atom* stbl = m_trakAtom.FindAtom( "trak.mdia.minf.stbl" );
+    if (stbl == NULL) {
+        return false;
+    }
 
     // There can be multiple sgpd and sbgp atoms,
     // so be careful to do not touch the unrelated ones
